@@ -1,4 +1,3 @@
-
 import java.util.ArrayList;
 
 public class Test {
@@ -23,7 +22,7 @@ public class Test {
         System.out.println("===== DANH SACH SACH =====");
 
         for (Sach sach : danhSachSach) {
-            sach.hienthithongtin();
+            sach.hienThiThongTin();
         }
 
         // Them mot cuon sach moi
@@ -36,18 +35,37 @@ public class Test {
         System.out.println("===== DANH SACH SAU KHI THEM =====");
 
         for (Sach sach : danhSachSach) {
-            sach.hienthithongtin();
+            sach.hienThiThongTin();
         }
 
         // Xoa sach co ma S02
         danhSachSach.removeIf(sach ->
-                sach.getmaSach().equals("S02"));
+                sach.getMaSach().equals("S02"));
 
         // Hien thi danh sach sau khi xoa
         System.out.println("===== DANH SACH SAU KHI XOA =====");
 
         for (Sach sach : danhSachSach) {
-            sach.hienthithongtin();
+            sach.hienThiThongTin();
+        }
+
+        // Kiem tra nam xuat ban
+        System.out.println("===== KIEM TRA NAM XUAT BAN =====");
+
+        sach1.setNamXuatBan(2030); // Nam khong hop le
+        sach1.setNamXuatBan(2021); // Nam hop le
+
+        // Kiem tra so luong
+        System.out.println("===== KIEM TRA SO LUONG =====");
+
+        sach1.setSoLuong(-5); // So luong khong hop le
+        sach1.setSoLuong(25); // So luong hop le
+
+        // Hien thi thong tin sau khi kiem tra
+        System.out.println("===== DANH SACH SAU KHI KIEM TRA =====");
+
+        for (Sach sach : danhSachSach) {
+            sach.hienThiThongTin();
         }
     }
 }

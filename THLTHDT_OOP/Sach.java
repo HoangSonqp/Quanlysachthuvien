@@ -1,70 +1,91 @@
-
+import java.time.Year;
 public class Sach {
+    // Yeu cau 1: Khai bao cac thuoc tinh private
     private String maSach;
-    private String tieude;
+    private String tieuDe;
     private String tacGia;
     private int namXuatBan;
     private int soLuong;
 
-    // Constructor
-    public Sach(String maSach, String tieude, String tacGia,
+    // Yeu cau 4: Constructor co day du tham so
+    public Sach(String maSach, String tieuDe, String tacGia,
                 int namXuatBan, int soLuong) {
         this.maSach = maSach;
-        this.tieude = tieude;
+        this.tieuDe = tieuDe;
         this.tacGia = tacGia;
-        this.namXuatBan = namXuatBan;
-        this.soLuong = soLuong;
+        setNamXuatBan(namXuatBan);
+        setSoLuong(soLuong);
     }
 
-    // Hien thi sach
-    public void hienthithongtin() {
-        System.out.println("Ma sach: " + maSach);
-        System.out.println("Ten sach: " + tieude);
-        System.out.println("Tac gia: " + tacGia);
-        System.out.println("Nam xuat ban: " + namXuatBan);
-        System.out.println("So luong: " + soLuong);
-        System.out.println("----------------------------");
-    }
+    // Yeu cau 2: Getter va Setter
 
-    // Getter
-    public String getmaSach() {
+    // Getter maSach
+    public String getMaSach() {
         return maSach;
     }
 
-    public String gettieude() {
-        return tieude;
-    }
-
-    public String gettacGia() {
-        return tacGia;
-    }
-
-    public int getnamXuatBan() {
-        return namXuatBan;
-    }
-
-    public int getsoLuong() {
-        return soLuong;
-    }
-
-    // Setter
-    public void setmaSach(String maSach) {
+    // Setter maSach
+    public void setMaSach(String maSach) {
         this.maSach = maSach;
     }
 
-    public void settieude(String tieude) {
-        this.tieude = tieude;
+    // Getter tieuDe
+    public String getTieuDe() {
+        return tieuDe;
     }
 
-    public void settacGia(String tacGia) {
+    // Setter tieuDe
+    public void setTieuDe(String tieuDe) {
+        this.tieuDe = tieuDe;
+    }
+
+    // Getter tacGia
+    public String getTacGia() {
+        return tacGia;
+    }
+
+    // Setter tacGia
+    public void setTacGia(String tacGia) {
         this.tacGia = tacGia;
     }
 
-    public void setnamXuatBan(int namXuatBan) {
-        this.namXuatBan = namXuatBan;
+    // Getter namXuatBan
+    public int getNamXuatBan() {
+        return namXuatBan;
     }
 
-    public void setsoLuong(int soLuong) {
-        this.soLuong = soLuong;
+    // Yeu cau 3: Setter namXuatBan
+    public void setNamXuatBan(int namXuatBan) {
+        int currentYear = Year.now().getValue();
+
+        if (namXuatBan > 0 && namXuatBan <= currentYear) {
+            this.namXuatBan = namXuatBan;
+        } else {
+            System.out.println("Nam xuat ban khong hop le!");
+        }
+    }
+
+    // Getter soLuong
+    public int getSoLuong() {
+        return soLuong;
+    }
+
+    // Setter soLuong
+    public void setSoLuong(int soLuong) {
+        if (soLuong >= 0) {
+            this.soLuong = soLuong;
+        } else {
+            System.out.println("So luong khong duoc am!");
+        }
+    }
+
+    // Hien thi thong tin sach
+    public void hienThiThongTin() {
+        System.out.println("Ma sach: " + maSach);
+        System.out.println("Tieu de: " + tieuDe);
+        System.out.println("Tac gia: " + tacGia);
+        System.out.println("Nam xuat ban: " + namXuatBan);
+        System.out.println("So luong: " + soLuong);
+        System.out.println("--------------------------");
     }
 }
