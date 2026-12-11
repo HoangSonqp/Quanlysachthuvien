@@ -3,7 +3,7 @@ import java.util.Scanner;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-public class Test {
+public class main {
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
@@ -79,7 +79,7 @@ public class Test {
             sach.hienThiThongTin();
         }
 
-        // Tinh tong thanh tien tung loai
+       /*  // Tinh tong thanh tien tung loai
         double tongSachGiaoKhoa = 0;
         double tongSachThamKhao = 0;
 
@@ -111,12 +111,23 @@ public class Test {
                 demSachThamKhao++;
             }
         }
-
+        
         if (!timThay) {
             System.out.println("Khong tim thay sach giao khoa cua NXB X!");
         }
-
-        // Xuat tong thanh tien
+        */  // đóng lại để làm yc 3
+        // TỔNG TIỀN CÁC LOẠI SÁCH
+        double Tongtien=0;
+        for(Sach s : danhSachSach) {
+            System.out.print("ma sach: " +s.getMaSach());
+            double thanhTien = s.tinhThanhTien();
+            System.out.print("Thanh tien: " +thanhTien);
+            Tongtien += thanhTien;
+        }
+        // xuất tổng tiền
+        System.out.print("----------------");
+        System.out.print("Tong tien: " + Tongtien);
+       /*  // Xuat tong thanh tien
         System.out.println("\n===== TONG THANH TIEN =====");
 
         System.out.println("Tong tien sach giao khoa: "
@@ -135,6 +146,7 @@ public class Test {
         } else {
             System.out.println("Khong co sach tham khao!");
         }
+        */ //đóng lại
 
         sc.close();
     }

@@ -17,11 +17,11 @@ public class SachThamKhao extends Sach {
     public void setThue(double thue) {
         this.thue = thue;
     }
-
+     @Override
     public double tinhThanhTien() {
         return getSoLuong() * getDonGia() + thue;
     }
-
+     @Override
     public void hienThiThongTin() {
         System.out.println("===== SACH THAM KHAO =====");
         super.hienThiThongTin();

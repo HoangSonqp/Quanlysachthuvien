@@ -17,7 +17,7 @@ public class SachGiaoKhoa extends Sach {
     public void setTinhTrang(String tinhTrang) {
         this.tinhTrang = tinhTrang;
     }
-
+     @Override
     public double tinhThanhTien() {
         if (tinhTrang.equalsIgnoreCase("moi")) {
             return getSoLuong() * getDonGia();
@@ -25,7 +25,7 @@ public class SachGiaoKhoa extends Sach {
             return getSoLuong() * getDonGia() * 0.5;
         }
     }
-
+     @Override
     public void hienThiThongTin() {
         System.out.println("===== SACH GIAO KHOA =====");
         super.hienThiThongTin();

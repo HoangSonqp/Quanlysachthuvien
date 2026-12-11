@@ -1,7 +1,7 @@
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-public abstract class Sach {
+public abstract class Sach implements IThanhTien {
     private String maSach;
     private LocalDate ngayNhap;
     private double donGia;
@@ -58,8 +58,8 @@ public abstract class Sach {
     }
 
     // Phuong thuc tinh thanh tien
-    public abstract double tinhThanhTien();
-
+    //public abstract double tinhThanhTien(); khóa lại để implements
+    
     // Hien thi thong tin chung
     public void hienThiThongTin() {
         DateTimeFormatter dinhDang = DateTimeFormatter.ofPattern("dd/MM/yyyy");
